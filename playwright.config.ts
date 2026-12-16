@@ -9,16 +9,24 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), 'tests/.env') });
 
+import { defineBddConfig } from 'playwright-bdd';
+
+const testDir = defineBddConfig({
+  features: 'tests/helpers/*.feature',
+  steps: 'tests/helpers/*.steps.ts',
+});
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  testDir,
   expect: {
     timeout: 30_000
   },
   /* Default timeout */
   timeout: 30_000,
-  testDir: './tests',
+  // testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -42,10 +50,12 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    { name: 'setup', testMatch: /global\.setup\.ts/, teardown: 'teardown'},
-    { name: 'teardown', testMatch: /global\.teardown\.ts/},
+    { name: 'bdd', testDir, use: { ...devices['Desktop Chrome'] } },
+    { name: 'setup', testDir: './tests', testMatch: /global\.setup\.ts/, teardown: 'teardown'},
+    { name: 'teardown', testDir: './tests', testMatch: /global\.teardown\.ts/},
     {
       name: 'chromium',
+      testDir: './tests/tests-folder',
       use: { ...devices['Desktop Chrome'] ,
       storageState: 'playwright/.auth/user.json'},
       dependencies: ['setup'],
@@ -53,6 +63,7 @@ export default defineConfig({
 
     {
       name: 'firefox',
+      testDir: './tests/tests-folder',
       use: { ...devices['Desktop Firefox'] ,
       storageState: 'playwright/.auth/user.json'},
       dependencies: ['setup'],
@@ -60,6 +71,7 @@ export default defineConfig({
 
     {
       name: 'webkit',
+      testDir: './tests/tests-folder',
       use: { ...devices['Desktop Safari'] ,
       storageState: 'playwright/.auth/user.json'},
       dependencies: ['setup'],
@@ -67,6 +79,7 @@ export default defineConfig({
 
     {
       name: 'Pixel 7',
+      testDir: './tests/tests-folder',
       use: { ...devices['Pixel 7'] ,
       storageState: 'playwright/.auth/user.json'},
       dependencies: ['setup'],
