@@ -47,6 +47,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@logtail/next": "^0.3.1",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.5.0",
@@ -63,6 +64,7 @@
     "recharts": "^3.8.1",
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
+    "tsx": "^4.23.16",
     "unist-util-visit": "^5.1.0",
     "unleash-client": "^6.11.0"
   },
