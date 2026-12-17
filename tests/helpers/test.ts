@@ -2,7 +2,7 @@ import { HomePage } from '../pages/HomePage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { LoginPage } from '../pages/LoginPage';
 import { ClubUserBookingPage } from '../pages/ClubUserBookingPage';
-import { test as base } from '@playwright/test';
+import { test as base } from 'playwright-bdd';
 import { CleanUp } from './CleanUp';
 import { randomEmail, randomName, randomPassword, clubSlugDefault } from './NewUserLogin';
 import date from './date';
