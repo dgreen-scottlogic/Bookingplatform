@@ -1,6 +1,14 @@
-Feature: Login on bowls application
+Feature: Bowling club platform login
+As a registered user 
+I want to log in to the bowling club platform
+So that I can access bookings
 
-    Scenario: Login as bowls club member
+    Scenario: Successful login with valid club member credentials
+    Given the user is on the login page and is an existing club member
+    When the user submits their login details
+    Then the user should see the bowls club page with a sign out button
+
+    Scenario: Successful login with valid non-club member credentials
     Given the user is on the login page and is an existing club member
     When the user submits their login details
     Then the user should see the bowls club page with a sign out button
