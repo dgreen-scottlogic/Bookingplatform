@@ -1,20 +1,18 @@
 import { createBdd } from "playwright-bdd";
-import { LoginPage } from "../../pages/LoginPage";
-import { HomePage } from "../../pages/HomePage";
-const { Given, When, Then } = createBdd();
-import { expect } from "../../helpers/test";
+import { expect, test } from "../test";
+
+const { Given, When, Then } = createBdd(test);
+
 const userEmail = process.env.USER_EMAIL!
 const userPassword = process.env.USER_PASSWORD!
 const clubSlug = process.env.CLUB_SLUG!
 
 
-Given("the user is on the login page and is an existing club member", async({ page }) => {
-    const homePage = new HomePage(page);
+Given("the user is on the login page and is an existing club member", async({ homePage }) => {
     await homePage.goToLogIn();
 });
 
-When("the user submits their login details", async({ page }) => {
-    const loginPage = new LoginPage(page);
+When("the user submits their login details", async({ loginPage }) => {
     await loginPage.login(userEmail, userPassword, clubSlug);
 });
 
