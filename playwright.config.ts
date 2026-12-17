@@ -12,8 +12,8 @@ dotenv.config({ path: path.resolve(process.cwd(), 'tests/.env') });
 import { defineBddConfig } from 'playwright-bdd';
 
 const testDir = defineBddConfig({
-  features: 'tests/helpers/*.feature',
-  steps: 'tests/helpers/*.steps.ts',
+  features: 'tests/helpers/features/*.feature',
+  steps: 'tests/helpers/step-definitions/*.steps.ts',
 });
 
 /**

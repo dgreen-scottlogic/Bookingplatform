@@ -1,8 +1,8 @@
 import { createBdd } from "playwright-bdd";
-import { LoginPage } from "../pages/LoginPage";
-import { HomePage } from "../pages/HomePage";
+import { LoginPage } from "../../pages/LoginPage";
+import { HomePage } from "../../pages/HomePage";
 const { Given, When, Then } = createBdd();
-import { expect } from '../helpers/test';
+import { expect } from "../../helpers/test";
 const userEmail = process.env.USER_EMAIL!
 const userPassword = process.env.USER_PASSWORD!
 const clubSlug = process.env.CLUB_SLUG!
