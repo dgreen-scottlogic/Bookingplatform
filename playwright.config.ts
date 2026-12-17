@@ -13,7 +13,7 @@ import { defineBddConfig } from 'playwright-bdd';
 
 const testDir = defineBddConfig({
   features: 'tests/helpers/features/*.feature',
-  steps: 'tests/helpers/step-definitions/*.steps.ts',
+  steps:  ['tests/helpers/step-definitions/*.steps.ts', 'tests/helpers/test.ts'],
 });
 
 /**
