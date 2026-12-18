@@ -12,7 +12,7 @@ Given("the user is on the login page and is not an existing club member", async 
 
 When("the user submits their login details", async function() {
     const loginPage = new LoginPage(this.page);
-    await loginPage.login('nonmember@email.com', 'nonmember', '/dashboard');
+    await loginPage.login('nonmember@email.com', 'nonmember');
 });
 
 Then("the user should see the platform dashboard page with a sign out button", async function() {

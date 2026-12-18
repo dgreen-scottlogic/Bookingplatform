@@ -10,14 +10,14 @@ const userEmail = process.env.USER_EMAIL!
 const userPassword = process.env.USER_PASSWORD!
 
 
-Given("the member is on the login page and is an existing club member", async function() {
+Given("the member is on the login page", async function() {
     const homePage = new HomePage(this.page);
     await homePage.goToLogIn();
 });
 
 When("the member submits their login details", async function() {
     const loginPage = new LoginPage(this.page);
-    await loginPage.login(userEmail, userPassword,'/lakeview-bowls');
+    await loginPage.login(userEmail, userPassword);
 });
 
 Then("the member should see the bowls club page with a sign out button", async function() {
